@@ -1,0 +1,4 @@
+delta 0.71 |P23| 23 vol 0.45143738 |B(P23)| 35 vol 0.45136676 B^2 vol 0.45135536 B^3 vol 0.45134856  B(P23) self-generating: False
+delta 0.72 |P23| 23 vol 0.45530008 |B(P23)| 35 vol 0.45500433 B^2 vol 0.45495876 B^3 vol 0.45493103  B(P23) self-generating: False
+delta 0.75 |P23| 23 vol 0.46582031 |B(P23)| 35 vol 0.46504211 B^2 vol 0.46493626 B^3 vol 0.46486813  B(P23) self-generating: False
+delta 0.8 |P23| 23 vol 0.47988 |B(P23)| 35 vol 0.47890187 B^2 vol 0.47840846 B^3 vol 0.47820071  B(P23) self-generating: False

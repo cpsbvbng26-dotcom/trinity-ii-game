@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,unicode=true,
+  pdftitle={Equilibrium payoffs of the three-player game in Trinity-Infinity Series II: the exact set for 1/2 ≤ δ ≤ 1/√2 and a sharp threshold},
+  pdfauthor={Takuya Nemoto}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{E(\delta)}
+\newcommand{\Pt}{P_{23}(\delta)}
+\renewcommand{\d}{\delta}
+
+\title{Equilibrium payoffs of the three-player game in Trinity-Infinity Series~II:\\
+the exact set for $\frac12\le\delta\le1/\sqrt2$ and a sharp threshold}
+\author{Takuya Nemoto}
+\date{ORCID 0009-0000-1406-0547\\[4pt] Draft, version 0.1, 1 December 2026. Not peer reviewed.\\ Not deposited on any preprint server or DOI service, and without a DOI.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Section~4 of \emph{The Trinity-Infinity Framework, Series~II} \cite{SeriesII} uses a symmetric
+three-player prisoner's dilemma $G_3$, repeated with discount factor $\delta$, as an illustration.
+Its printed example, that the payoff $(2,4,2)$ is ``eventually sustainable'', is false. An earlier
+preprint by the same author \cite{GW} corrected the example and determined the set $\E$ of
+pure-strategy subgame-perfect equilibrium payoffs with public randomization, as the convex hull
+$\Pt$ of 23 explicit points, but proved the equality $\E=\Pt$ only at nine rational values of
+$\delta$. This note proves it for every $\delta\in[\frac12,1/\sqrt2]$. It also proves two
+statements that the earlier preprint left open, and that we did not find in the literature searched: $\E\subseteq\Pt$ for every $\delta\in[\frac12,1)$, and
+$\E\ne\Pt$ for every $\delta\in(1/\sqrt2,1)$, so $1/\sqrt2$ is exactly where the 23-vertex
+description stops. On $[\frac12,1/\sqrt2]$ the volume of $\E$ in payoff space is
+$\frac12(8\d^5-24\d^4+29\d^3-25\d^2+19\d-3)$. The proofs are computer-assisted and exact: 96
+linear-programming dual certificates whose entries are rational functions of $\delta$, checked
+symbolically on the whole interval, together with an exact check of the facet structure of $\Pt$.
+The new results concern one specific game. The methods (self-generation \cite{APS90}, outer
+approximation \cite{JYC03}) are standard; what is new is the closed-form answer and the threshold.
+The equilibrium set for $\delta>1/\sqrt2$ remains open.
+\end{abstract}
+
+\section{What is new here, and what is not}\label{sec:status}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{0.23\linewidth}p{0.47\linewidth}p{0.22\linewidth}@{}}
+\toprule
+result & content & status \\
+\midrule
+Prop.~\ref{prop:gap} & $|v_i-v_j|\le2\delta$ in every equilibrium & restated from \cite[Prop.~8.1]{GW}; not found in the literature searched \\
+Prop.~\ref{prop:face} & exact equilibrium set on the face containing $(2,4,2)$ & restated from \cite[Thm.~8.2]{GW} \\
+Prop.~\ref{prop:never} & the never-sustainable payoffs: three half-open segments & restated from \cite[Thm.~8.3]{GW}; part (1) re-proved independently \\
+Thm.~\ref{thm:outer} & $\E\subseteq\Pt$ for all $\delta\in[\frac12,1)$ & \textbf{new} (computer-assisted, exact) \\
+Thm.~\ref{thm:equal} & $\E=\Pt$ for all $\delta\in[\frac12,1/\sqrt2]$ & \textbf{new}; \cite{GW} proved it at nine values (computer-assisted, exact) \\
+Thm.~\ref{thm:strict} & $\E\ne\Pt$ for all $\delta\in(1/\sqrt2,1)$ & \textbf{new}; \cite[Rem.~8.5]{GW} had numerics at two values \\
+Cor.~\ref{cor:vol} & volume of $\E$ on $[\frac12,1/\sqrt2]$ & \textbf{new} (follows) \\
+$\E$ for $\delta>1/\sqrt2$ & numerics only (Section~\ref{sec:numerics}) & open \\
+\bottomrule
+\end{tabular}
+\caption{Status of the results. ``Not found'' means not found in the records searched
+(Section~\ref{sec:lit}); several relevant full texts could not be read.}
+\label{tab:status}
+\end{table}
+
+\paragraph{Overlap with \cite{GW}.} Sections~\ref{sec:setting} and~\ref{sec:restated} restate,
+with proofs, results of Section~8 of the author's preprint \cite{GW}; they are included so that the
+note can be read alone. The new mathematics is in Sections~\ref{sec:new}--\ref{sec:proofs}.
+Series~I--III \cite{SeriesI,SeriesII,SeriesIII} themselves contain no new mathematics: their
+operator is an affine iteration and a special case of the Friedkin--Johnsen model, as recorded in
+their errata \cite{errata}. This note does not change that assessment of those papers.
+
+\paragraph{Literature.} The closest known results are of the same kind for two players. Stahl
+\cite{Stahl91} studied how the set of prisoner's-dilemma supergame payoffs depends on the discount
+factor. Cronshaw and Luenberger \cite{CL94} treated strongly symmetric equilibria, Judd, Yeltekin
+and Conklin \cite{JYC03} gave an outer and inner approximation algorithm, Abreu and Sannikov
+\cite{AS14} an exact algorithm for two players, and Berg, Kitti and K\"arki
+\cite{BK14,BK19,BKa18} studied paths, fractal payoff sets and critical discount factors, mostly in
+$2\times2$ games. Section~\ref{sec:lit} lists which of these were read. No closed form of the
+equilibrium set of a three-player prisoner's dilemma was found.
+
+\section{Setting}\label{sec:setting}
+
+Each of three players chooses C or D. If $k$ of a player's two co-players choose C, the player
+receives $k+1$ after C and $k+2$ after D. This is Table~1 of Series~I. Defection is dominant, all-D
+is the unique stage equilibrium, and every player's minmax payoff is~2. The game is repeated for
+ever with common discount factor $\delta\in(0,1)$, perfect monitoring, and payoffs normalised as
+$(1-\delta)\sum_t\delta^tu_t$.
+
+\paragraph{Cooperation coordinates.} Write $a\in\{0,1\}^3$ for a pure profile, with $a_i=1$ when
+player~$i$ cooperates. Player~$i$'s stage payoff is $2+\varphi_i(a)$ with
+$\varphi_i(x)=\sum_{j\ne i}x_j-x_i$. A repeated-game payoff is therefore $v=2+\Phi x$ with
+$x\in[0,1]^3$ the discounted frequencies of cooperation and $\Phi$ the matrix of the $\varphi_i$;
+$|\det\Phi|=4$. All sets below are written in the coordinates $x$.
+
+\paragraph{The equilibrium set.} $\E$ is the set of payoffs of pure-strategy subgame-perfect
+equilibria with a public randomization device. It is compact and convex and is the largest bounded
+self-generating set \cite{APS90}: $\E=B(\E)$, where for $W\subseteq[0,1]^3$,
+\[
+B(W)=\operatorname{co}\bigl\{(1-\delta)a+\delta y:\ a\in\{0,1\}^3,\ y\in W,\ \varphi_i(y)\ge\varepsilon
+\text{ for every } i \text{ with } a_i=1\bigr\},\qquad \varepsilon=\frac{1-\delta}{\delta}.
+\]
+The constraint is a cooperator's incentive constraint: all-D for ever is a stage equilibrium that
+gives the minmax payoff, so it is the harshest punishment \cite{Abreu88}, and a one-shot deviation
+from C gains exactly~1. A defector's constraint is implied by $\varphi_i(y)\ge0$, which every
+$y\in\E$ satisfies. For $\delta<\frac12$, $\varepsilon>1\ge\varphi_i$ and $\E=\{0\}$; from now on
+$\delta\ge\frac12$.
+
+\paragraph{The polytope.} Let $e=1-\delta$. $\Pt$ is the convex hull of $O=0$, $I=(1,1,1)$ and the
+coordinate permutations of the four base points
+\[
+A=(e,1,1),\quad B=(\delta,1,e),\quad C=(1-e^2,\delta e,\delta),\quad
+D=(\delta^2+e,\ \delta^2+\tfrac e2,\ \tfrac e2).
+\]
+A label $X_{ijk}$ denotes the point $(b_i,b_j,b_k)$ for the base point $b=X$. There are 23 distinct
+points for $\delta\in(\frac12,1)$ (3, 6, 6 and 6 in the four families) and 14 at $\delta=\frac12$.
+
+\section{Restated results}\label{sec:restated}
+
+\begin{proposition}[{\cite[Prop.~8.1]{GW}}]\label{prop:gap}
+In every Nash or subgame-perfect equilibrium, with mixed actions and public randomization allowed,
+$|x_i-x_j|\le\delta$, that is $|v_i-v_j|\le2\delta$.
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~8.2]{GW}}]\label{prop:face}
+$\E\cap\{x_1=1\}$ is empty for $\delta<\frac12$ and, for $\delta\ge\frac12$, equals
+$\{(1,x_2,x_3): x_2,x_3\ge1-\delta,\ x_2+x_3\ge1\}$. The example $(2,4,2)$ of Series~II is
+$x=(1,0,1)$, which is not in this set for any $\delta<1$.
+\end{proposition}
+
+\begin{proposition}[{\cite[Thm.~8.3]{GW}}]\label{prop:never}
+Let $v$ be feasible with $v\ge2$. (1) If two coordinates of $v$ equal~2 and $v$ is an equilibrium
+payoff for some $\delta<1$ (Nash or subgame-perfect, mixed actions and public randomization
+allowed), then $v=(2,2,2)$. (2) Otherwise $v\in\E$ for all $\delta$ close enough to~1.
+\end{proposition}
+
+\begin{proof}[Proof of (1), by an argument independent of \cite{GW}]
+Let $v_1=v_3=2$. In period~0 player~1 can play D; the co-players' period-0 actions do not depend on
+it and every continuation is worth at least~2. So
+$2\ge(1-\delta)\bigl(2+\mathbb E[\#\text{co-players of 1 cooperating}]\bigr)+2\delta$, and players 2
+and~3 defect with probability one. The same for player~3 makes players 1 and~2 defect. Hence the
+period-0 profile is DDD, the continuation still has $w_1=w_3=2$, and by induction the path is DDD
+for ever, so $v_2=2$.
+\end{proof}
+
+\begin{remark}[Correction of Series~II, Section~4]\label{rem:correction}
+Series~II prints that ``profiles such as $(2,4,2)$ and their convex combinations with other
+individually-rational points are also eventually sustainable''. By Proposition~\ref{prop:never}(1),
+$(2,4,2)$ is not an equilibrium payoff for any $\delta<1$; nor is any point of the segment from
+$(2,2,2)$ to it, other than $(2,2,2)$. Convex combinations of $(2,4,2)$ with points whose
+coordinates all exceed~2 are sustainable for $\delta$ near~1. The printed condition ``all three
+coordinates strictly above~2'' is sufficient but not necessary: $(2,3,3)$ is sustainable for every
+$\delta\ge\frac12$ \cite{GW}. The frozen PDF of Series~II is not changed; the correction is recorded
+in its errata \cite{errata} (entry E7).
+\end{remark}
+
+\section{New results}\label{sec:new}
+
+\begin{theorem}\label{thm:outer}
+For every $\delta\in[\frac12,1)$, $\E\subseteq\Pt$.
+\end{theorem}
+
+\begin{theorem}\label{thm:equal}
+For every $\delta\in[\frac12,1/\sqrt2]$, $\E=\Pt$.
+\end{theorem}
+
+\begin{theorem}\label{thm:strict}
+For every $\delta\in(1/\sqrt2,1)$, none of the six points $D_{ijk}$ lies in $\E$; in particular
+$\E\subsetneq\Pt$. Hence $\{\delta\ge\tfrac12:\E=\Pt\}=[\frac12,1/\sqrt2]$.
+\end{theorem}
+
+\begin{corollary}\label{cor:vol}
+For $\delta\in[\frac12,1/\sqrt2]$, $\E$ has 23 extreme points ($14$ at $\delta=\frac12$), and its
+volume in payoff space is
+\[
+4\operatorname{vol}\Pt=\tfrac12\bigl(8\delta^5-24\delta^4+29\delta^3-25\delta^2+19\delta-3\bigr).
+\]
+For $\delta\in(1/\sqrt2,1)$ the volume of $\E$ is strictly smaller than this polynomial.
+\end{corollary}
+
+The polynomial equals $\frac{21}{16}$ at $\delta=\frac12$ and tends to~2, the volume of the
+feasible individually rational set, as $\delta\to1$. On $[\frac12,1/\sqrt2]$ every extreme point of
+$\E$ is reached by a pure profile and a continuation on the boundary of $\E$ (Lemma~\ref{lem:gen}),
+and 23 extreme points in a game with $|A|=8$ profiles is within the bound $3|A|$ that Abreu and
+Sannikov proved for two players \cite{AS14}; we do not know whether such a bound holds for three
+players.
+
+\section{Proofs}\label{sec:proofs}
+
+All computer steps are exact: the coefficients are rational functions of $\delta$ with rational
+coefficients, and the sign of each such function on an interval is decided by isolating the real
+roots of its numerator and denominator (\texttt{sympy}). Floating point is used only to
+\emph{find} certificates, never to check them.
+
+\begin{lemma}[facet description]\label{lem:facets}
+For every $\delta\in[\frac12,1)$, $\Pt=\{x: \lambda_j\cdot x\le h_j,\ j=1,\dots,24\}$, with the 24
+pairs $(\lambda_j,h_j)$ of Table~\ref{tab:facets} in Appendix~\ref{app:tables}. For
+$\delta\in(\frac12,1)$ each of them is a facet, the vertices on it are the ones listed, and every
+other of the 23 points satisfies it strictly.
+\end{lemma}
+
+\begin{proof}
+For $\delta\in(\frac12,1)$ the script \texttt{incid.py} checks: the listed vertices satisfy
+$\lambda_j\cdot x=h_j$ identically in $\delta$; every other point gives a rational function with
+constant negative sign on $(\frac12,1)$; every one of the 23 points lies on three facets with
+linearly independent normals, so it is a vertex; no two listed facets share three vertices; and a
+facet with $m$ vertices shares exactly two vertices with exactly $m$ other listed facets. Two facets of a 3-polytope that share two
+vertices share the edge between them, so every edge of every listed facet lies in exactly two
+listed facets. The listed facets therefore form a closed surface; since the facet-adjacency graph of
+a polytope is connected, there is no further facet. At $\delta=\frac12$ the script
+\texttt{endpoint.py} enumerates the vertices of the 24-inequality system exactly and finds only
+points of $P_{23}(\frac12)$.
+\end{proof}
+
+Twelve of the inequalities are valid for $\E$ for elementary reasons (``known'' in
+Table~\ref{tab:facets}): $\varphi_i(x)\ge0$ (individual rationality), $x_i\le1$, and
+$x_j-x_i\le\delta$ (Proposition~\ref{prop:gap}). Call the other twelve, $F_j$ for $j\in\mathcal U$,
+the new facets.
+
+\begin{lemma}[certificates]\label{lem:cert}
+For each new facet $k$ and each profile $a\in\{0,1\}^3$, Table~\ref{tab:certs} gives multipliers
+$\mu=\mu^{(k,a)}(\delta)\ge0$ on the constraints of the continuation problem
+\[
+\max\ \lambda_k\cdot y\quad\text{s.t.}\quad \lambda_j\cdot y\le h_j\ (j\le24),\quad y\ge0,\quad
+\varphi_i(y)\ge\varepsilon\ (a_i=1),
+\]
+such that, identically in $\delta$, $\sum_c\mu_c\,(\text{row } c)=\lambda_k$, and for every
+$\delta\in[\frac12,1)$:
+\[
+(1-\delta)\lambda_k\cdot a+\delta\sum_c\mu_c\,(\text{right side } c)\le h_k,\qquad
+\sum_{j\in\mathcal U}\mu_j\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+\texttt{verify\_certs.py} reads the 96 certificates from \texttt{certs.json}, rebuilds the
+constraints from scratch, checks the identity symbolically, and decides the two inequalities and
+$\mu\ge0$ exactly on $[\frac12,1)$ (and, separately, on $[\frac12,1/\sqrt2]$). Ninety of the
+certificates use only the twelve known facets ($\sum_{j\in\mathcal U}\mu_j=0$); three have the sum
+equal to~1, and three have a sum that is $0$ at $\delta=\frac12$ and lies in $(0,1)$ on $(\frac12,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:outer}]
+Let $M_k=\max_{x\in\E}\lambda_k\cdot x$ and $\eta_k=M_k-h_k$. For the known facets $\eta_k\le0$.
+Since $\E=B(\E)$ and $\lambda_k$ is linear, $M_k$ is attained at a point $(1-\delta)a+\delta y$ with
+$y\in\E$ and $\varphi_i(y)\ge\varepsilon$ for the cooperators of $a$. Such $y$ satisfies
+$\lambda_j\cdot y\le h_j+\max(\eta_j,0)$ for all~$j$ and $y\ge0$. Weak duality with the multipliers
+of Lemma~\ref{lem:cert} gives
+\[
+M_k\le(1-\delta)\lambda_k\cdot a+\delta\sum_c\mu_c(\text{right side } c)
++\delta\sum_{j\in\mathcal U}\mu_j\max(\eta_j,0)\le h_k+\delta\max_{j\in\mathcal U}\max(\eta_j,0).
+\]
+(If no admissible $y$ exists for a profile, that profile does not occur.) Taking the maximum over
+$k\in\mathcal U$ gives $\max_j\max(\eta_j,0)\le\delta\max_j\max(\eta_j,0)$, so every $\eta_k\le0$.
+Hence $\E\subseteq\{x:\lambda_j\cdot x\le h_j\ \forall j\}=\Pt$ by Lemma~\ref{lem:facets}.
+\end{proof}
+
+\begin{lemma}[generation]\label{lem:gen}
+Let $\delta\in[\frac12,1)$ and let $x$ be one of the 23 points. The set of $\delta$ for which some
+profile $a$ gives $y=(x-(1-\delta)a)/\delta\in\Pt$ with $\varphi_i(y)\ge\varepsilon$ for the
+cooperators of~$a$ is all of $[\frac12,1)$ for $O$, $I$ and the families $A$, $B$, $C$, and exactly
+$[\frac12,1/\sqrt2]$ for the family $D$.
+\end{lemma}
+
+\begin{proof}
+Membership in $\Pt$ is the 24 inequalities of Lemma~\ref{lem:facets}. For each of the 23 points and
+8 profiles, \texttt{gen.py} decides exactly the set of $\delta\in(\frac12,1)$ where all conditions
+hold, including the isolated roots; the endpoints follow by continuity. The profiles found are DDD
+for $O$, CCC for $I$, and for the four families the profile in which the players with the largest
+coordinate cooperate and the others defect, as in \cite[proof of Thm.~8.4]{GW}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equal}]
+By Lemma~\ref{lem:gen}, for $\delta\le1/\sqrt2$ every vertex of $\Pt$ lies in $B(\Pt)$, which is
+convex, so $\Pt\subseteq B(\Pt)$. A bounded self-generating set is contained in $\E$ \cite{APS90}.
+With Theorem~\ref{thm:outer}, $\E=\Pt$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strict}]
+Let $\delta\in(1/\sqrt2,1)$ and suppose $D_{ijk}\in\E$. By Theorem~\ref{thm:outer} and
+Lemma~\ref{lem:facets}, $D_{ijk}$ is an extreme point of $\Pt\supseteq\E$, hence of $\E$. An extreme
+point of $\E=B(\E)$, the convex hull of a compact set, belongs to that set: $D_{ijk}=(1-\delta)a+\delta y$
+with $y\in\E\subseteq\Pt$ and the cooperators' constraints. Lemma~\ref{lem:gen} excludes this.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:vol}]
+\texttt{volume.py} triangulates the boundary of $\Pt$ along the facets of Lemma~\ref{lem:facets}
+and sums the signed volumes exactly; the result is checked against a floating-point convex hull at
+five values of $\delta$. Multiply by $|\det\Phi|=4$. The strict inequality for $\delta>1/\sqrt2$
+holds because $\E$ is a closed convex subset of $\Pt$ missing an extreme point.
+\end{proof}
+
+\section{Numerics}\label{sec:numerics}
+
+These computations are not part of any proof.
+\begin{itemize}
+\item An outer approximation of $\E$ in the sense of \cite{JYC03}, started from the feasible
+individually rational set and computed in floating point with 64 directions (the facet normals of
+$\Pt$ and 40 random ones), reproduces the support function of $\Pt$ to within $2\times10^{-10}$ at
+$\delta=0.52,0.55,0.62,0.69,0.7071$; at $\delta=0.72,0.75,0.8$ it never exceeds it by more than $3\times10^{-11}$ and falls below it by
+$1.4\times10^{-3}$ to $8.4\times10^{-3}$ in some directions
+(\texttt{jyc\_check.py}; figures in \texttt{expected/jyc\_check.out}). This does not use the
+certificates or the facet list.
+\item Above $1/\sqrt2$, $B(\Pt)$ has 35 vertices at $\delta=0.71$--$0.75$ and is not itself
+self-generating; repeated application keeps shrinking the volume (\texttt{bp23.py}). Since
+$\E\subseteq B^n(\Pt)$ for every $n$ by Theorem~\ref{thm:outer}, these are rigorous outer bounds
+in exact arithmetic, but they were computed only in floating point here.
+\end{itemize}
+
+\section{Open problems}
+\begin{enumerate}
+\item A closed form of $\E$ for $\delta\in(1/\sqrt2,1)$. Numerically the number of extreme points
+grows (29 at $0.71$--$0.75$, 47 at $0.8$, 83 at $0.9$ in \cite{GW}).
+\item Whether $\E$ changes when mixed actions are allowed. Theorems~\ref{thm:outer}--\ref{thm:strict}
+are about pure actions with public randomization; Propositions~\ref{prop:gap}--\ref{prop:never}
+allow mixed actions.
+\item The exact threshold for payoffs $(2,2+\alpha,2+\beta)$ with $\alpha+\beta<2$ \cite{GW}.
+\end{enumerate}
+
+\section{Literature searched, and how}\label{sec:lit}
+Searched on 1 December 2026 in OpenAlex (titles and abstracts) and in the arXiv API. Abstracts
+were read for \cite{AS14,JYC03,BK14,BKa18,BS17,APS90}. Bibliographic records only, no text read:
+\cite{Stahl91,CL94,BK19,BK11,Yam10,FM91,MOS02}. Recalled, not read: \cite{Abreu88,FM86,Friedman71}.
+The full texts of Stahl \cite{Stahl91} and of Berg and K\"arki \cite{BKa18} are the first to
+check before any claim of novelty; neither could be reached from the environment in which this
+draft was prepared. The novelty statements in Table~\ref{tab:status} are therefore provisional.
+
+\section*{Disclosure of the use of a language model}
+Claude Code (Anthropic) was used for this draft at the author's request: to search the literature,
+to find and check the certificates, to write and run the scripts, and to draft the text. Every
+claim marked as proved rests on a written argument or an exact computation shipped with the
+scripts. The author is responsible for the content. Claude is not an author.
+
+\section*{Licence}
+The text of this paper is released under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0). The scripts are released under the MIT licence.
+
+\begin{thebibliography}{99}
+\bibitem{SeriesI} T.~Nemoto, \emph{The Trinity-Infinity Framework: A Conceptual Model with Illustrative Applications in Game Theory, Mathematical Logic, and Mechanical Engineering}, revised edition, preprint, Zenodo, 2026. \doi{10.5281/zenodo.22058624}.
+\bibitem{SeriesII} T.~Nemoto, \emph{The Trinity-Infinity Framework, Series II: Extended Formalization and Further Illustrative Applications}, revised edition, preprint, Zenodo, 2026. \doi{10.5281/zenodo.22058777}.
+\bibitem{SeriesIII} T.~Nemoto, \emph{The Trinity-Infinity Framework, Series III: Beyond Three --- A Generalization and Retrospective}, preprint, Zenodo, 2026. \doi{10.5281/zenodo.22058964}.
+\bibitem{GW} T.~Nemoto, \emph{Resolution of the Golden-Window Conjecture and Related Results on $\beta$-Transformations with a Hole and on the Trinity-Infinity Series II Game}, preprint, Figshare, 2026. \doi{10.6084/m9.figshare.35050300}.
+\bibitem{errata} T.~Nemoto, Errata for the Trinity-Infinity papers, \texttt{ERRATA.md} in \url{https://github.com/cpsbvbng26-dotcom/trinity-infinity}.
+\bibitem{APS90} D.~Abreu, D.~Pearce, E.~Stacchetti, Toward a theory of discounted repeated games with imperfect monitoring, \emph{Econometrica} 58(5) (1990). \doi{10.2307/2938299}.
+\bibitem{Abreu88} D.~Abreu, On the theory of infinitely repeated games with discounting, \emph{Econometrica} 56(2) (1988). \doi{10.2307/1911077}.
+\bibitem{FM86} D.~Fudenberg, E.~Maskin, The folk theorem in repeated games with discounting or with incomplete information, \emph{Econometrica} 54(3) (1986). \doi{10.2307/1911307}.
+\bibitem{Friedman71} J.~W.~Friedman, A non-cooperative equilibrium for supergames, \emph{Rev.\ Econom.\ Stud.} 38(1) (1971). \doi{10.2307/2296617}.
+\bibitem{Stahl91} D.~O.~Stahl, The graph of Prisoners' Dilemma supergame payoffs as a function of the discount factor, \emph{Games Econom.\ Behav.} 3(3) (1991) 368--384. \doi{10.1016/0899-8256(91)90035-d}.
+\bibitem{CL94} M.~B.~Cronshaw, D.~G.~Luenberger, Strongly symmetric subgame perfect equilibria in infinitely repeated games with perfect monitoring and discounting, \emph{Games Econom.\ Behav.} 6(2) (1994) 220--237. \doi{10.1006/game.1994.1012}.
+\bibitem{JYC03} K.~L.~Judd, \c{S}.~Yeltekin, J.~Conklin, Computing supergame equilibria, \emph{Econometrica} 71(4) (2003) 1239--1254. \doi{10.1111/1468-0262.00445}.
+\bibitem{AS14} D.~Abreu, Y.~Sannikov, An algorithm for two-player repeated games with perfect monitoring, \emph{Theoretical Economics} 9(2) (2014) 313--338. \doi{10.3982/te1302}.
+\bibitem{BK11} K.~Berg, M.~Kitti, Computing equilibria in discounted $2\times2$ supergames, \emph{Comput.\ Econ.} 41(1) (online 2011) 71--88. \doi{10.1007/s10614-011-9308-5}.
+\bibitem{BK14} K.~Berg, M.~Kitti, Fractal geometry of equilibrium payoffs in discounted supergames, \emph{Fractals} 22(4) (2014) 1450016. \doi{10.1142/s0218348x14500169}.
+\bibitem{BK19} K.~Berg, M.~Kitti, Equilibrium paths in discounted supergames, \emph{Discrete Appl.\ Math.} 260 (2019) 1--27. \doi{10.1016/j.dam.2019.01.026}.
+\bibitem{BKa18} K.~Berg, M.~K\"arki, Critical discount factor values in discounted supergames, \emph{Games} 9(3) (2018) 47. \doi{10.3390/g9030047}.
+\bibitem{BS17} K.~Berg, G.~Schoenmakers, Construction of subgame-perfect mixed-strategy equilibria in repeated games, \emph{Games} 8(4) (2017) 47. \doi{10.3390/g8040047}.
+\bibitem{Yam10} Y.~Yamamoto, The use of public randomization in discounted repeated games, \emph{Int.\ J.\ Game Theory} 39(3) (online 2009) 431--443. \doi{10.1007/s00182-009-0219-9}.
+\bibitem{FM91} D.~Fudenberg, E.~Maskin, On the dispensability of public randomization in discounted repeated games, \emph{J.\ Econom.\ Theory} 53(2) (1991) 428--438. \doi{10.1016/0022-0531(91)90163-x}.
+\bibitem{MOS02} G.~J.~Mailath, I.~Obara, T.~Sekiguchi, The maximum efficient equilibrium payoff in the repeated Prisoners' Dilemma, \emph{Games Econom.\ Behav.} 40(1) (2002) 99--122. \doi{10.1006/game.2001.0901}.
+\end{thebibliography}
+
+\appendix
+\section{Facets and certificates}\label{app:tables}
+{\small
+\noindent\textbf{Table A1.}\label{tab:facets} The 24 facets of $\Pt$, $\lambda\cdot x\le h$, for
+$\delta\in(\frac12,1)$. ``Known'' facets are valid for $\E$ by individual rationality, $x_i\le1$ or
+Proposition~\ref{prop:gap}.
+\input{facets_table.tex}
+
+\noindent\textbf{Table A2.}\label{tab:certs} The 96 certificates of Lemma~\ref{lem:cert}: for each new
+facet and profile (letters for players 1, 2, 3), the nonzero multipliers.
+\input{certs_table.tex}
+}
+
+\section{Scripts and expected output}
+All scripts are in \texttt{scripts/} of the repository that carries this paper, with their outputs in
+\texttt{expected/}; \texttt{verification/run\_scripts.py} runs them and compares the outputs byte for
+byte. \texttt{p23.py} and \texttt{p23\_facets.py} are copied unchanged from the scripts of \cite{GW} (MIT).
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+script & role \\
+\midrule
+\texttt{sym.py} & symbolic vertices and facets of $\Pt$ \\
+\texttt{incid.py} & Lemma~\ref{lem:facets} on $(\frac12,1)$ \\
+\texttt{endpoint.py} & Lemma~\ref{lem:facets} at $\delta=\frac12$ and $1/\sqrt2$ \\
+\texttt{cert.py} & search for certificates (floating point, then exact) \\
+\texttt{verify\_certs.py} & Lemma~\ref{lem:cert}, independent exact check of \texttt{certs.json} \\
+\texttt{gen.py} & Lemma~\ref{lem:gen} \\
+\texttt{volume.py} & Corollary~\ref{cor:vol} \\
+\texttt{jyc\_check.py}, \texttt{bp23.py} & numerics of Section~\ref{sec:numerics} \\
+\texttt{make\_tables.py} & Tables A1 and A2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

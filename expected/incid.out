@@ -1,0 +1,4 @@
+every plane valid, incidences constant on the open interval (1/2, 1): True
+all 23 points are vertices on the whole open interval: True
+closed-surface check (each facet polygon has all its edges shared with exactly one other listed facet): True []
+RESULT True

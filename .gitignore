@@ -1,0 +1,7 @@
+__pycache__/
+*.aux
+*.log
+*.out
+!expected/*.out
+*.toc
+scripts/certs_search.json
