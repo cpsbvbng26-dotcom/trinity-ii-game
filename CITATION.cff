@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "Equilibrium payoffs of the three-player game in Trinity-Infinity Series II: the exact set for 1/2 ≤ δ ≤ 1/√2 and a sharp threshold"
+message: >-
+  このリポジトリは、上の題の稿の LaTeX の原稿、組んだ PDF、証明書と台本を置いています。
+  稿は草稿（版 0.1、2026-12-01）で、査読を受けておらず、プレプリントの場にも DOI を付ける場にも置いていません。DOI はありません。
+  稿は CC BY 4.0、台本は MIT です。
+  言語モデル Claude Code（Anthropic）を使いました。責任は著者が負います。Claude は著者ではありません。
+type: software
+authors:
+  - family-names: Nemoto
+    given-names: Takuya
+    orcid: https://orcid.org/0009-0000-1406-0547
+repository-code: https://github.com/cpsbvbng26-dotcom/trinity-ii-game
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - repeated game
+  - subgame-perfect equilibrium
+  - equilibrium payoff set
+  - prisoner's dilemma
+  - computer-assisted proof
+references:
+  - type: article
+    title: "Resolution of the Golden-Window Conjecture and Related Results on β-Transformations with a Hole and on the Trinity-Infinity Series II Game"
+    authors:
+      - family-names: Nemoto
+        given-names: Takuya
+        orcid: https://orcid.org/0009-0000-1406-0547
+    doi: 10.6084/m9.figshare.35050300
+    year: 2026
+    notes: "Preprint on Figshare. Not peer-reviewed. Its Section 8 is the work this paper continues."
+  - type: article
+    title: "The Trinity-Infinity Framework, Series II: Extended Formalization and Further Illustrative Applications"
+    authors:
+      - family-names: Nemoto
+        given-names: Takuya
+        orcid: https://orcid.org/0009-0000-1406-0547
+    doi: 10.5281/zenodo.22058777
+    year: 2026
+    notes: "Revised edition, preprint on Zenodo. Frozen. Its Section 4 uses the game this paper studies."
