@@ -1,0 +1,13 @@
+facet done ['A012', 'C102', 'D201']
+facet done ['A012', 'C120', 'D210']
+facet done ['A012', 'D201', 'D210']
+facet done ['A102', 'C012', 'D021']
+facet done ['A102', 'C210', 'D120']
+facet done ['A102', 'D021', 'D120']
+facet done ['A120', 'C021', 'D012']
+facet done ['A120', 'C201', 'D102']
+facet done ['A120', 'D012', 'D102']
+facet done ['D012', 'D102', 'O']
+facet done ['D021', 'D120', 'O']
+facet done ['D201', 'D210', 'O']
+ALL COVERED: True
