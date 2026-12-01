@@ -1,8 +1,8 @@
-delta 0.5200 iterations 37 directions 64: outer-approx support minus P23 support: min -1.11e-16 max 5.94e-12
-delta 0.5500 iterations 39 directions 64: outer-approx support minus P23 support: min -1.11e-16 max 1.29e-10
-delta 0.6200 iterations 49 directions 64: outer-approx support minus P23 support: min -2.22e-16 max 1.16e-11
+delta 0.5200 iterations 37 directions 64: outer-approx support minus P23 support: min 0 max 5.94e-12
+delta 0.5500 iterations 39 directions 64: outer-approx support minus P23 support: min 0 max 1.29e-10
+delta 0.6200 iterations 49 directions 64: outer-approx support minus P23 support: min 0 max 1.16e-11
 delta 0.6900 iterations 59 directions 64: outer-approx support minus P23 support: min -5.89e-11 max 3.20e-11
-delta 0.7071 iterations 65 directions 64: outer-approx support minus P23 support: min -2.22e-16 max 2.34e-11
+delta 0.7071 iterations 65 directions 64: outer-approx support minus P23 support: min 0 max 2.34e-11
 delta 0.7200 iterations 69 directions 64: outer-approx support minus P23 support: min -1.40e-03 max 1.21e-11
 delta 0.7500 iterations 77 directions 64: outer-approx support minus P23 support: min -4.24e-03 max 2.11e-11
 delta 0.8000 iterations 98 directions 64: outer-approx support minus P23 support: min -8.39e-03 max 2.07e-11
