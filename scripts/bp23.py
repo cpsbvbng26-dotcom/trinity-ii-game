@@ -29,4 +29,6 @@ if __name__=="__main__":
      def vol(X): return ConvexHull(X).volume
      # is W1 inside B(W1)? check W1 vertices against hull of W2
      H2=hrep(W2); inside=np.all(W1@H2[:,:3].T+H2[:,3]<=1e-9)
-     print('delta',d,'|P23|',len(V),'vol',round(vol(V),8),'|B(P23)|',len(W1),'vol',round(vol(W1),8),'|B^2|',len(W2),'vol',round(vol(W2),8),'|B^3|',len(W3),'vol',round(vol(W3),8),' B(P23) self-generating:',inside)
+     # The vertex counts of B^2 and B^3 are not printed: near-coplanar vertices make them differ from one CPU to
+     # another (40 or 41 at delta 0.71 in CI), and the text cites only |B(P23)| and the volumes.
+     print('delta',d,'|P23|',len(V),'vol',round(vol(V),8),'|B(P23)|',len(W1),'vol',round(vol(W1),8),'B^2 vol',round(vol(W2),8),'B^3 vol',round(vol(W3),8),' B(P23) self-generating:',inside)

@@ -33,4 +33,6 @@ for d in [float(x) for x in (sys.argv[1:] or ['0.52','0.55','0.62','0.69','0.707
     c,it=run(d,G)
     hP=np.array([max(g@v for v in V) for g in G])
     diff=c-hP
-    print('delta %.4f iterations %d directions %d: outer-approx support minus P23 support: min %.2e max %.2e'%(d,it,len(G),diff.min(),diff.max()),flush=True)
+    # Differences below 1e-12 in absolute value are rounding noise and vary between CPUs; print them as 0.
+    def show(x): return '0' if abs(x)<1e-12 else '%.2e'%x
+    print('delta %.4f iterations %d directions %d: outer-approx support minus P23 support: min %s max %s'%(d,it,len(G),show(diff.min()),show(diff.max())),flush=True)
