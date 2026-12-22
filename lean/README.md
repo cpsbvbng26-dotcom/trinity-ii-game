@@ -1,8 +1,8 @@
 # 第5本 Lean 形式化 — 土台雛形
 
-2026-12-22 作成。土台設計 `../trinity-paper5-lean-foundation-2026-12-22.md` に従い、
+2026-12-22 作成。土台設計（リポジトリの外に置いた設計の控え、2026-12-22）に従い、
 着手の第一歩として土台のファイル構成の雛形を作ったもの。
-**リポジトリへの push はしていない。**
+2026-12-22 に、trinity-ii-game の `lean/` に置いた。
 
 2026-12-22 に証明着手の第一歩を行い、第0層と下層の一部を証明した
 （詳細は末尾の「証明着手の記録（2026-12-22）」）。
@@ -129,7 +129,7 @@ TrinityG3/
 
 - 変更した3ファイル（Basic / Convex / Decomp）は、Lean v4.15.0 と
   `lean-golden-window` の Mathlib v4.15.0 ビルド済みキャッシュを使い、
-  import を必要分に絞ったテストコピー（`~/workspace/p5-scratch/`、
+  import を必要分に絞ったテストコピー（作業用の手元の写し、
   Basic は Mathlib.Tactic + Data.Real.Basic、Convex / Decomp は
   Mathlib.Tactic + Analysis.Convex.Combination）でコンパイル通過を確認した。
 - フル `import Mathlib` での雛形全体の再検証は未実施。元の雛形の
@@ -156,7 +156,7 @@ TrinityG3/
   形とし、証明済みの分解補題 `mem_feasibleSet_of_decomposition` から
   直接従うため、定理 `selfGenerating_subset_feasibleSet` を証明した。
 - 検証: 変更した2ファイル（Basic / Decomp）と、その間にある Convex を、
-  前回と同じ縮小 import のテストコピー（`~/workspace/p5-scratch/`）で
+  前回と同じ縮小 import のテストコピー（作業用の手元の写し）で
   Lean v4.15.0 + `lean-golden-window` の Mathlib v4.15.0 キャッシュにより
   コンパイル通過を確認した（olean 生成まで）。雛形全体の `lake build`
   し直しは、Claude Code の判断により置き場が決まってから行う。
