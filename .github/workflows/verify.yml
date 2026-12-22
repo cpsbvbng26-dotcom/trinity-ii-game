@@ -57,6 +57,32 @@ jobs:
       - run: python verification/check_copies.py
       - run: python verification/check_copies.py --break
 
+  # lean/ の骨格（第5本）を組む。sorry・admit・独自の axiom の宣言が無いことも確かめる。
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - name: elan 4.5.0 と Lean 4.15.0
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst
+          echo "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/tc"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/tc"
+          "$HOME/.elan/bin/elan" toolchain link leanprover--lean4---v4.15.0 "$RUNNER_TEMP/tc/lean-4.15.0-linux"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --version
+      - name: lean/ の中で組む
+        working-directory: lean
+        run: lake exe cache get && lake build
+      - run: python3 verification/check_lean.py
+      - run: python3 verification/check_lean.py --break
+
   # 紙面を TeX Live で組み直し、頁数と題が組んだ PDF と同じであることを確かめる。
   paper:
     runs-on: ubuntu-24.04
