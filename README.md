@@ -97,17 +97,33 @@ python3 verification/check_copies.py       # 正本の写し・題・PDF（--bre
 `search` は証明書を探し直し、出てきたものが `scripts/certs.json` と一字一句同じであることを確かめます。
 `numerics` の `jyc_check.py` は七分ほど掛かります。
 
+## Lean の骨格（lean/）
+
+`lean/` に、この稿のゲームの基礎の結果を Lean 4 で形式化するための骨格があります。
+2026-12-22 に置きました。
+対象は R9 の上界、R3(1)、R2 です。
+Lean は v4.15.0、Mathlib は v4.15.0 に固定しています。
+まだ証明していない主張は、`sorry` を使わず、陳述だけを `Prop` として置いています。
+証明したのは、土台の補題の一部です。
+主な結果は、まだ証明していません。
+陳述が偽だった二つは、否定を証明して記録しました。
+CI の `lean` の仕事が、`lean/` を組み、`sorry`・`admit`・独自の `axiom` が無いことを確かめます（`verification/check_lean.py`）。
+詳しくは `lean/README.md` にあります。
+
 ## 言語モデルの利用
 
 この稿には、言語モデル Claude Code（Anthropic）を使いました。
 著者の求めで、文献の検索、証明書の探索と確認、台本の作成と実行、本文の下書きに使いました。
 証明済みとした主張は、どれも紙面の議論か、ここに置いた厳密な計算に拠っています。
+`lean/` の骨格は、言語モデル Muse（Meta）が書きました。Claude Code は、その置き場と CI を用意しました。
 責任は著者が負います。
 Claude は著者ではありません。
+Muse も著者ではありません。
 
 ## ライセンス
 
 稿と文書は CC BY 4.0（`LICENSE`）、台本は MIT（`LICENSE-CODE`）です。
+`lean/` の Lean のコードは MIT（`lean/LICENSE`）です。
 
 ## 関係する場所
 
