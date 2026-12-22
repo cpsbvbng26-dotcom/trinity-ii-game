@@ -97,17 +97,33 @@ python3 verification/check_copies.py       # canonical copies, title, PDF (--bre
 `search` searches for the certificates again and checks that the result is byte for byte `scripts/certs.json`.
 `jyc_check.py` in `numerics` takes about seven minutes.
 
+## Lean skeleton (lean/)
+
+`lean/` holds a skeleton for formalising the basic results on the game of this paper in Lean 4.
+It was placed here on 2026-12-22.
+It covers the bound of R9, R3(1) and R2.
+Lean and Mathlib are pinned at v4.15.0.
+Claims not yet proved are stated as `Prop` definitions, without `sorry`.
+Some foundation lemmas are proved.
+The main results are not yet proved.
+Two statements turned out to be false; their negations are proved and recorded.
+The `lean` job of the CI builds `lean/` and checks that it has no `sorry`, `admit` or `axiom` of its own (`verification/check_lean.py`).
+See `lean/README.md` for details.
+
 ## Use of a language model
 
 The language model Claude Code (Anthropic) was used for this paper.
 At the author's request it searched the literature, found and checked the certificates, wrote and ran the scripts, and drafted the text.
 Every claim marked as proved rests on an argument in the paper or on an exact computation kept here.
+The Lean skeleton in `lean/` was written with the language model Muse (Meta); Claude Code set up its place and the CI.
 The author is responsible for the content.
 Claude is not an author.
+Muse is not an author either.
 
 ## Licence
 
 The paper and the documents are CC BY 4.0 (`LICENSE`); the scripts are MIT (`LICENSE-CODE`).
+The Lean code in `lean/` is MIT (`lean/LICENSE`).
 
 ## Related places
 
